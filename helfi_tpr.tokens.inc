@@ -7,9 +7,11 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Menu\MenuLinkInterface;
 use Drupal\Core\Render\BubbleableMetadata;
 use Drupal\helfi_tpr\Entity\Service;
 use Drupal\helfi_tpr\Entity\Unit;
+use Drupal\menu_link_content\MenuLinkContentInterface;
 
 /**
  * Implements hook_token_info().
@@ -139,7 +141,7 @@ function helfi_tpr_tokens(
           foreach (array_reverse($parents) as $parent) {
             $menu_link_item = $menu_link_manager->createInstance($parent);
             $titles[] = \Drupal::service('pathauto.alias_cleaner')->cleanString(
-              token_menu_link_translated_title($menu_link_item, $options['langcode']),
+              _helfi_tpr_menu_link_translated_title($menu_link_item, $options['langcode'] ?? NULL),
               $options
             );
           }
@@ -159,4 +161,34 @@ function helfi_tpr_tokens(
   }
 
   return $replacements;
+}
+
+/**
+ * Gets the title of a menu link in the given language.
+ *
+ * The title of a content menu link is read from its translation.
+ *
+ * @param \Drupal\Core\Menu\MenuLinkInterface $menu_link
+ *   The menu link.
+ * @param string|null $langcode
+ *   The language code, or NULL for the current content language.
+ *
+ * @return string
+ *   The menu link title.
+ */
+function _helfi_tpr_menu_link_translated_title(MenuLinkInterface $menu_link, ?string $langcode = NULL): string {
+  $metadata = $menu_link->getMetaData();
+
+  if (isset($metadata['entity_id']) && $menu_link->getProvider() === 'menu_link_content') {
+    $entity = \Drupal::entityTypeManager()
+      ->getStorage('menu_link_content')
+      ->load($metadata['entity_id']);
+
+    if ($entity instanceof MenuLinkContentInterface) {
+      return (string) \Drupal::service('entity.repository')
+        ->getTranslationFromContext($entity, $langcode)
+        ->getTitle();
+    }
+  }
+  return (string) $menu_link->getTitle();
 }

@@ -12,7 +12,8 @@
         "drupal/twig_tweak": "^3.0"
     },
     "conflict": {
-        "drupal/helfi_api_base": "<2.6.6"
+        "drupal/helfi_api_base": "<2.6.6",
+        "drupal/token": "<1.18"
     },
     "require-dev": {
         "dealerdirect/phpcodesniffer-composer-installer": "^0.7.0",

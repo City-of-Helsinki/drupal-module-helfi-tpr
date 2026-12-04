@@ -10,6 +10,7 @@ declare(strict_types=1);
 use Drupal\Core\Render\BubbleableMetadata;
 use Drupal\helfi_tpr\Entity\Service;
 use Drupal\helfi_tpr\Entity\Unit;
+use Drupal\token\TokenMenuLinkHelper;
 
 /**
  * Implements hook_token_info().
@@ -139,7 +140,7 @@ function helfi_tpr_tokens(
           foreach (array_reverse($parents) as $parent) {
             $menu_link_item = $menu_link_manager->createInstance($parent);
             $titles[] = \Drupal::service('pathauto.alias_cleaner')->cleanString(
-              token_menu_link_translated_title($menu_link_item, $options['langcode']),
+              \Drupal::service(TokenMenuLinkHelper::class)->getTranslatedTitle($menu_link_item, $options['langcode'] ?? NULL),
               $options
             );
           }

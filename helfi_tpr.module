@@ -75,8 +75,11 @@ function helfi_tpr_theme() : array {
 /**
  * Implements hook_theme_suggestions_HOOK().
  *
+ * @param array<mixed> $variables
+ *   The variables.
+ *
  * @return array<mixed>
- *    The suggestions.
+ *   The suggestions.
  */
 function helfi_tpr_theme_suggestions_tpr_unit(array $variables) : array {
   $suggestions = [];
@@ -89,6 +92,9 @@ function helfi_tpr_theme_suggestions_tpr_unit(array $variables) : array {
 
 /**
  * Implements hook_theme_suggestions_HOOK().
+ *
+ * @param array<mixed> $variables
+ *   The variables.
  *
  * @return array<mixed>
  *   The suggestions.
@@ -105,6 +111,9 @@ function helfi_tpr_theme_suggestions_tpr_service(array $variables) : array {
 /**
  * Implements hook_theme_suggestions_HOOK().
  *
+ * @param array<mixed> $variables
+ *   The variables.
+ *
  * @return array<mixed>
  *   The suggestions.
  */
@@ -119,6 +128,9 @@ function helfi_tpr_theme_suggestions_tpr_service_channel(array $variables) : arr
 
 /**
  * Implements hook_theme_suggestions_HOOK().
+ *
+ * @param array<mixed> $variables
+ *   The variables.
  *
  * @return array<mixed>
  *   The suggestions.
@@ -136,6 +148,9 @@ function helfi_tpr_theme_suggestions_tpr_errand_service(array $variables) : arra
  * Prepares variables for tpr_unit templates.
  *
  * Default template: tpr-unit.html.twig.
+ *
+ * @param array<mixed> $variables
+ *   The variables.
  */
 function template_preprocess_tpr_unit(array &$variables) : void {
   $variables['view_mode'] = $variables['elements']['#view_mode'];
@@ -161,6 +176,9 @@ function template_preprocess_tpr_unit(array &$variables) : void {
  * Prepares variables for tpr_service templates.
  *
  * Default template: tpr-service.html.twig.
+ *
+ * @param array<mixed> $variables
+ *   The variables.
  */
 function template_preprocess_tpr_service(array &$variables) : void {
   $variables['view_mode'] = $variables['elements']['#view_mode'];
@@ -178,6 +196,9 @@ function template_preprocess_tpr_service(array &$variables) : void {
  * Prepares variables for tpr_service_channel templates.
  *
  * Default template: tpr-service-channel.html.twig.
+ *
+ * @param array<mixed> $variables
+ *   The variables.
  */
 function template_preprocess_tpr_service_channel(array &$variables) : void {
   $variables['view_mode'] = $variables['elements']['#view_mode'];
@@ -194,6 +215,9 @@ function template_preprocess_tpr_service_channel(array &$variables) : void {
  * Prepares variables for tpr_errand_service templates.
  *
  * Default template: tpr-errand-service.html.twig.
+ *
+ * @param array<mixed> $variables
+ *   The variables.
  */
 function template_preprocess_tpr_errand_service(array &$variables) : void {
   $variables['view_mode'] = $variables['elements']['#view_mode'];
@@ -210,6 +234,9 @@ function template_preprocess_tpr_errand_service(array &$variables) : void {
  * Prepares variables for tpr_ontology_word_details templates.
  *
  * Default template: tpr-ontology-word-details.html.twig.
+ *
+ * @param array<mixed> $variables
+ *   The variables.
  */
 function template_preprocess_tpr_ontology_word_details(array &$variables) : void {
   $variables['view_mode'] = $variables['elements']['#view_mode'];

@@ -15,7 +15,7 @@ final class Unit extends FixtureBase {
   /**
    * Gets the mock data.
    *
-   * @return array[]
+   * @return array<mixed>
    *   The mock data.
    */
   public function getMockData() : array {

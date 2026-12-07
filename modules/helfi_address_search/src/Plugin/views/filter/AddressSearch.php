@@ -288,14 +288,14 @@ class AddressSearch extends FilterPluginBase {
    *
    * @param \Drupal\views\ResultRow[] $results
    *   Array of ResultRow.
-   * @param \Drupal\views\Plugin\views\pager\PagerPluginBase $pager
+   * @param \Drupal\views\Plugin\views\pager\PagerPluginBase|null $pager
    *   Pager.
    *
    * @return \Drupal\views\ResultRow[]
    *   Array subset.
    */
-  protected static function limitByPaging(array $results, PagerPluginBase $pager): array {
-    if (!is_int($pager->getItemsPerPage()) || $pager->getItemsPerPage() === 0) {
+  protected static function limitByPaging(array $results, ?PagerPluginBase $pager): array {
+    if (!$pager || !is_int($pager->getItemsPerPage()) || $pager->getItemsPerPage() === 0) {
       return $results;
     }
 

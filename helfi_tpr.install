@@ -17,7 +17,7 @@ use Drupal\migrate\Plugin\MigrateIdMapInterface;
 /**
  * Helper function to get the content translation field definitions.
  *
- * @return array
+ * @return array<mixed>
  *   The translation fields.
  */
 function _helfi_tpr_get_content_translation_fields(): array {

@@ -522,6 +522,24 @@ parameters:
 			count: 1
 			path: src/Fixture/Service.php
 
+    -
+      message: '#^Offset ''accessibility_sentences'' might not exist on array\{\}\|array\{accessibility_sentences\?\: non\-empty\-list\<non\-empty\-array\>, connections\?\: non\-empty\-list\<non\-empty\-array\>, service_descriptions\?\: non\-empty\-list\<non\-empty\-array\>\}\.$#'
+      identifier: offsetAccess.notFound
+      count: 1
+      path: src/Fixture/Unit.php
+
+    -
+      message: '#^Offset ''connections'' might not exist on array\{\}\|array\{accessibility_sentences\?\: non\-empty\-list\<non\-empty\-array\>, connections\?\: non\-empty\-list\<non\-empty\-array\>, service_descriptions\?\: non\-empty\-list\<non\-empty\-array\>\}\.$#'
+      identifier: offsetAccess.notFound
+      count: 1
+      path: src/Fixture/Unit.php
+
+    -
+      message: '#^Offset ''service_descriptions'' might not exist on array\{\}\|array\{accessibility_sentences\?\: non\-empty\-list\<non\-empty\-array\>, connections\?\: non\-empty\-list\<non\-empty\-array\>, service_descriptions\?\: non\-empty\-list\<non\-empty\-array\>\}\.$#'
+      identifier: offsetAccess.notFound
+      count: 1
+      path: src/Fixture/Unit.php
+
 		-
 			message: '#^Parameter \#3 \$body of class GuzzleHttp\\Psr7\\Response constructor expects Psr\\Http\\Message\\StreamInterface\|resource\|string\|null, string\|false given\.$#'
 			identifier: argument.type

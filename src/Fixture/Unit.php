@@ -17,6 +17,8 @@ final class Unit extends FixtureBase {
    *
    * @return array<mixed>
    *   The mock data.
+   *
+   * @phpstan-ignore offsetAccess.notFound
    */
   public function getMockData() : array {
     return [

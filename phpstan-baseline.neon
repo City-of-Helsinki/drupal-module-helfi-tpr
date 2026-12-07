@@ -32,36 +32,6 @@ parameters:
 			path: helfi_tpr.module
 
 		-
-			message: '#^Function template_preprocess_tpr_errand_service\(\) has parameter \$variables with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: helfi_tpr.module
-
-		-
-			message: '#^Function template_preprocess_tpr_ontology_word_details\(\) has parameter \$variables with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: helfi_tpr.module
-
-		-
-			message: '#^Function template_preprocess_tpr_service\(\) has parameter \$variables with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: helfi_tpr.module
-
-		-
-			message: '#^Function template_preprocess_tpr_service_channel\(\) has parameter \$variables with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: helfi_tpr.module
-
-		-
-			message: '#^Function template_preprocess_tpr_unit\(\) has parameter \$variables with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: helfi_tpr.module
-
-		-
 			message: '#^Function helfi_tpr_token_info\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1

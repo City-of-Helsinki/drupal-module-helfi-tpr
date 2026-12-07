@@ -522,21 +522,8 @@ parameters:
 			path: src/Fixture/Service.php
 
 		-
-			message: '#^Offset ''accessibility_sentences'' might not exist on array\{\}\|array\{accessibility_sentences\?\: non\-empty\-list\<non\-empty\-array\>, connections\?\: non\-empty\-list\<non\-empty\-array\>, service_descriptions\?\: non\-empty\-list\<non\-empty\-array\>\}\.$#'
 			identifier: offsetAccess.notFound
-			count: 1
-			path: src/Fixture/Unit.php
-
-		-
-			message: '#^Offset ''connections'' might not exist on array\{\}\|array\{accessibility_sentences\?\: non\-empty\-list\<non\-empty\-array\>, connections\?\: non\-empty\-list\<non\-empty\-array\>, service_descriptions\?\: non\-empty\-list\<non\-empty\-array\>\}\.$#'
-			identifier: offsetAccess.notFound
-			count: 1
-			path: src/Fixture/Unit.php
-
-		-
-			message: '#^Offset ''service_descriptions'' might not exist on array\{\}\|array\{accessibility_sentences\?\: non\-empty\-list\<non\-empty\-array\>, connections\?\: non\-empty\-list\<non\-empty\-array\>, service_descriptions\?\: non\-empty\-list\<non\-empty\-array\>\}\.$#'
-			identifier: offsetAccess.notFound
-			count: 1
+			count: 3
 			path: src/Fixture/Unit.php
 
 		-

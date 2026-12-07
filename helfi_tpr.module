@@ -21,7 +21,7 @@ use Drupal\migrate\Row;
 /**
  * Implements hook_theme().
  *
- * @return array<mixed>
+ * @phpstan-return array<mixed>
  *   The theme variables.
  */
 function helfi_tpr_theme() : array {
@@ -75,10 +75,10 @@ function helfi_tpr_theme() : array {
 /**
  * Implements hook_theme_suggestions_HOOK().
  *
- * @param array<mixed> $variables
+ * @phpstan-param array<mixed> $variables
  *   The variables.
  *
- * @return array<mixed>
+ * @phpstan-return array<mixed>
  *   The suggestions.
  */
 function helfi_tpr_theme_suggestions_tpr_unit(array $variables) : array {
@@ -93,10 +93,10 @@ function helfi_tpr_theme_suggestions_tpr_unit(array $variables) : array {
 /**
  * Implements hook_theme_suggestions_HOOK().
  *
- * @param array<mixed> $variables
+ * @phpstan-param array<mixed> $variables
  *   The variables.
  *
- * @return array<mixed>
+ * @phpstan-return array<mixed>
  *   The suggestions.
  */
 function helfi_tpr_theme_suggestions_tpr_service(array $variables) : array {
@@ -111,10 +111,10 @@ function helfi_tpr_theme_suggestions_tpr_service(array $variables) : array {
 /**
  * Implements hook_theme_suggestions_HOOK().
  *
- * @param array<mixed> $variables
+ * @phpstan-param array<mixed> $variables
  *   The variables.
  *
- * @return array<mixed>
+ * @phpstan-return array<mixed>
  *   The suggestions.
  */
 function helfi_tpr_theme_suggestions_tpr_service_channel(array $variables) : array {
@@ -129,10 +129,10 @@ function helfi_tpr_theme_suggestions_tpr_service_channel(array $variables) : arr
 /**
  * Implements hook_theme_suggestions_HOOK().
  *
- * @param array<mixed> $variables
+ * @phpstan-param array<mixed> $variables
  *   The variables.
  *
- * @return array<mixed>
+ * @phpstan-return array<mixed>
  *   The suggestions.
  */
 function helfi_tpr_theme_suggestions_tpr_errand_service(array $variables) : array {
@@ -149,7 +149,7 @@ function helfi_tpr_theme_suggestions_tpr_errand_service(array $variables) : arra
  *
  * Default template: tpr-unit.html.twig.
  *
- * @param array<mixed> $variables
+ * @phpstan-param array<mixed> $variables
  *   The variables.
  */
 function template_preprocess_tpr_unit(array &$variables) : void {
@@ -177,7 +177,7 @@ function template_preprocess_tpr_unit(array &$variables) : void {
  *
  * Default template: tpr-service.html.twig.
  *
- * @param array<mixed> $variables
+ * @phpstan-param array<mixed> $variables
  *   The variables.
  */
 function template_preprocess_tpr_service(array &$variables) : void {
@@ -197,7 +197,7 @@ function template_preprocess_tpr_service(array &$variables) : void {
  *
  * Default template: tpr-service-channel.html.twig.
  *
- * @param array<mixed> $variables
+ * @phpstan-param array<mixed> $variables
  *   The variables.
  */
 function template_preprocess_tpr_service_channel(array &$variables) : void {
@@ -216,7 +216,7 @@ function template_preprocess_tpr_service_channel(array &$variables) : void {
  *
  * Default template: tpr-errand-service.html.twig.
  *
- * @param array<mixed> $variables
+ * @phpstan-param array<mixed> $variables
  *   The variables.
  */
 function template_preprocess_tpr_errand_service(array &$variables) : void {
@@ -235,7 +235,7 @@ function template_preprocess_tpr_errand_service(array &$variables) : void {
  *
  * Default template: tpr-ontology-word-details.html.twig.
  *
- * @param array<mixed> $variables
+ * @phpstan-param array<mixed> $variables
  *   The variables.
  */
 function template_preprocess_tpr_ontology_word_details(array &$variables) : void {

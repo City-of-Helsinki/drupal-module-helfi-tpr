@@ -1,64 +1,5 @@
 parameters:
 	ignoreErrors:
-		-
-			message: '#^Function _helfi_tpr_get_content_translation_fields\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: helfi_tpr.install
-
-		-
-			message: '#^Function helfi_tpr_theme\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: helfi_tpr.module
-
-		-
-			message: '#^Function helfi_tpr_theme_suggestions_tpr_errand_service\(\) has parameter \$variables with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: helfi_tpr.module
-
-		-
-			message: '#^Function helfi_tpr_theme_suggestions_tpr_errand_service\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: helfi_tpr.module
-
-		-
-			message: '#^Function helfi_tpr_theme_suggestions_tpr_service\(\) has parameter \$variables with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: helfi_tpr.module
-
-		-
-			message: '#^Function helfi_tpr_theme_suggestions_tpr_service\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: helfi_tpr.module
-
-		-
-			message: '#^Function helfi_tpr_theme_suggestions_tpr_service_channel\(\) has parameter \$variables with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: helfi_tpr.module
-
-		-
-			message: '#^Function helfi_tpr_theme_suggestions_tpr_service_channel\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: helfi_tpr.module
-
-		-
-			message: '#^Function helfi_tpr_theme_suggestions_tpr_unit\(\) has parameter \$variables with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: helfi_tpr.module
-
-		-
-			message: '#^Function helfi_tpr_theme_suggestions_tpr_unit\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: helfi_tpr.module
 
 		-
 			message: '#^Function helfi_tpr_tpr_errand_service_access\(\) has parameter \$operation with no type specified\.$#'
@@ -610,12 +551,6 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: src/Fixture/Service.php
-
-		-
-			message: '#^Method Drupal\\helfi_tpr\\Fixture\\Unit\:\:getMockData\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Fixture/Unit.php
 
 		-
 			message: '#^Offset ''accessibility_sentences'' might not exist on array\{\}\|array\{accessibility_sentences\?\: non\-empty\-list\<non\-empty\-array\>, connections\?\: non\-empty\-list\<non\-empty\-array\>, service_descriptions\?\: non\-empty\-list\<non\-empty\-array\>\}\.$#'

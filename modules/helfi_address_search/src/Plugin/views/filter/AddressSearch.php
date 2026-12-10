@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Drupal\helfi_address_search\Plugin\views\filter;
 
 use Drupal\Component\Serialization\Json;
-use Drupal\Component\Utility\Xss;
 use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\TranslatableInterface;
@@ -18,7 +17,6 @@ use Drupal\views\ViewExecutable;
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Promise\Utils;
-use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -56,13 +54,6 @@ class AddressSearch extends FilterPluginBase {
   protected LanguageManagerInterface $languageManager;
 
   /**
-   * The logger.
-   *
-   * @var \Psr\Log\LoggerInterface
-   */
-  protected LoggerInterface $logger;
-
-  /**
    * {@inheritdoc}
    *
    * @param \Symfony\Component\DependencyInjection\ContainerInterface $container
@@ -78,7 +69,6 @@ class AddressSearch extends FilterPluginBase {
     $instance = parent::create($container, $configuration, $plugin_id, $plugin_definition);
     $instance->httpClient = $container->get('http_client');
     $instance->languageManager = $container->get('language_manager');
-    $instance->logger = $container->get('logger.factory')->get('helfi_tpr');
     return $instance;
   }
 
@@ -122,8 +112,7 @@ class AddressSearch extends FilterPluginBase {
     }
 
     // Get the coordinates.
-    $address = Xss::filter($exposedInput['address_search']);
-    $coordinates = $this->fetchAddressCoordinates($address);
+    $coordinates = $this->fetchAddressCoordinates((string) $exposedInput['address_search']);
     if (empty($coordinates)) {
       $view->result = AddressSearch::limitByPaging($view->result, $view->pager);
       $view->element = AddressSearch::setSearchStatus($view->element, FALSE);
@@ -182,6 +171,22 @@ class AddressSearch extends FilterPluginBase {
   }
 
   /**
+   * Removes the characters the ServiceMap API doesn't allow in a search.
+   *
+   * The API responds with 400 to anything but letters, numbers, spaces and
+   * .,'+-&|.
+   *
+   * @param string $address
+   *   The address.
+   *
+   * @return string
+   *   The sanitized address, or an empty string if nothing is left.
+   */
+  public static function sanitizeAddress(string $address): string {
+    return trim((string) preg_replace("/[^\p{L}\p{N} .,'+\-&|]/u", '', $address));
+  }
+
+  /**
    * Fetches the coordinates for given address using the ServiceMap API.
    *
    * @param string $address
@@ -191,6 +196,13 @@ class AddressSearch extends FilterPluginBase {
    *   Latitude and longitude coordinates in array, or empty array.
    */
   protected function fetchAddressCoordinates(string $address): array {
+    $address = self::sanitizeAddress($address);
+
+    // The API rejects an empty query.
+    if ($address === '') {
+      return [];
+    }
+
     $currentLanguage = $this->languageManager
       ->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)
       ->getId();
@@ -219,10 +231,9 @@ class AddressSearch extends FilterPluginBase {
     try {
       $responses = Utils::unwrap($promises);
     }
-    catch (GuzzleException $e) {
-      $this->logger->error('Address search coordinate lookup failed: @message', [
-        '@message' => $e->getMessage(),
-      ]);
+    // The address is user input and the API is expected to be slow or
+    // unavailable at times, so the failures are not logged.
+    catch (GuzzleException) {
       return [];
     }
 

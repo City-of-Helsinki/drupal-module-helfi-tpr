@@ -218,8 +218,6 @@ class AddressSearch extends FilterPluginBase {
     try {
       $responses = Utils::unwrap($promises);
     }
-    // The address is user input and the API is expected to be slow or
-    // unavailable at times, so the failures are not logged.
     catch (GuzzleException) {
       return [];
     }

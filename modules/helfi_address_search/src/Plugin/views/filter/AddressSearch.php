@@ -5,20 +5,19 @@ declare(strict_types=1);
 namespace Drupal\helfi_address_search\Plugin\views\filter;
 
 use Drupal\Component\Serialization\Json;
-use Drupal\Component\Utility\Xss;
 use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\TranslatableInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
+use Drupal\helfi_api_base\ServiceMap\AddressSanitizerTrait;
 use Drupal\views\Plugin\views\filter\FilterPluginBase;
 use Drupal\views\Plugin\views\pager\PagerPluginBase;
 use Drupal\views\ViewExecutable;
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Promise\Utils;
-use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -33,6 +32,8 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  * @ViewsFilter("address_search")
  */
 class AddressSearch extends FilterPluginBase {
+
+  use AddressSanitizerTrait;
 
   const BASE_URL = 'https://api.hel.fi/servicemap/v2/';
 
@@ -56,13 +57,6 @@ class AddressSearch extends FilterPluginBase {
   protected LanguageManagerInterface $languageManager;
 
   /**
-   * The logger.
-   *
-   * @var \Psr\Log\LoggerInterface
-   */
-  protected LoggerInterface $logger;
-
-  /**
    * {@inheritdoc}
    *
    * @param \Symfony\Component\DependencyInjection\ContainerInterface $container
@@ -78,7 +72,6 @@ class AddressSearch extends FilterPluginBase {
     $instance = parent::create($container, $configuration, $plugin_id, $plugin_definition);
     $instance->httpClient = $container->get('http_client');
     $instance->languageManager = $container->get('language_manager');
-    $instance->logger = $container->get('logger.factory')->get('helfi_tpr');
     return $instance;
   }
 
@@ -122,8 +115,7 @@ class AddressSearch extends FilterPluginBase {
     }
 
     // Get the coordinates.
-    $address = Xss::filter($exposedInput['address_search']);
-    $coordinates = $this->fetchAddressCoordinates($address);
+    $coordinates = $this->fetchAddressCoordinates((string) $exposedInput['address_search']);
     if (empty($coordinates)) {
       $view->result = AddressSearch::limitByPaging($view->result, $view->pager);
       $view->element = AddressSearch::setSearchStatus($view->element, FALSE);
@@ -191,6 +183,13 @@ class AddressSearch extends FilterPluginBase {
    *   Latitude and longitude coordinates in array, or empty array.
    */
   protected function fetchAddressCoordinates(string $address): array {
+    $address = trim((string) $this->sanitizeAddress($address));
+
+    // The API rejects an empty query.
+    if ($address === '') {
+      return [];
+    }
+
     $currentLanguage = $this->languageManager
       ->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)
       ->getId();
@@ -219,10 +218,7 @@ class AddressSearch extends FilterPluginBase {
     try {
       $responses = Utils::unwrap($promises);
     }
-    catch (GuzzleException $e) {
-      $this->logger->error('Address search coordinate lookup failed: @message', [
-        '@message' => $e->getMessage(),
-      ]);
+    catch (GuzzleException) {
       return [];
     }
 

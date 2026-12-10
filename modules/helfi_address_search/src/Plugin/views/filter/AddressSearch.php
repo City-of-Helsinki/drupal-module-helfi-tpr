@@ -11,6 +11,7 @@ use Drupal\Core\Entity\TranslatableInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
+use Drupal\helfi_api_base\ServiceMap\AddressSanitizerTrait;
 use Drupal\views\Plugin\views\filter\FilterPluginBase;
 use Drupal\views\Plugin\views\pager\PagerPluginBase;
 use Drupal\views\ViewExecutable;
@@ -31,6 +32,8 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  * @ViewsFilter("address_search")
  */
 class AddressSearch extends FilterPluginBase {
+
+  use AddressSanitizerTrait;
 
   const BASE_URL = 'https://api.hel.fi/servicemap/v2/';
 
@@ -171,22 +174,6 @@ class AddressSearch extends FilterPluginBase {
   }
 
   /**
-   * Removes the characters the ServiceMap API doesn't allow in a search.
-   *
-   * The API responds with 400 to anything but letters, numbers, spaces and
-   * .,'+-&|.
-   *
-   * @param string $address
-   *   The address.
-   *
-   * @return string
-   *   The sanitized address, or an empty string if nothing is left.
-   */
-  public static function sanitizeAddress(string $address): string {
-    return trim((string) preg_replace("/[^\p{L}\p{N} .,'+\-&|]/u", '', $address));
-  }
-
-  /**
    * Fetches the coordinates for given address using the ServiceMap API.
    *
    * @param string $address
@@ -196,7 +183,7 @@ class AddressSearch extends FilterPluginBase {
    *   Latitude and longitude coordinates in array, or empty array.
    */
   protected function fetchAddressCoordinates(string $address): array {
-    $address = self::sanitizeAddress($address);
+    $address = trim((string) $this->sanitizeAddress($address));
 
     // The API rejects an empty query.
     if ($address === '') {

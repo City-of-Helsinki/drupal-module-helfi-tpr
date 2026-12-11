@@ -66,7 +66,7 @@ trait BaseFieldTrait {
    */
   protected static function createBaseField(BaseFieldDefinition $field, string $label) : BaseFieldDefinition {
     return $field
-      // @codingStandardsIgnoreLine
+      // phpcs:ignore
       ->setLabel(new TranslatableMarkup($label))
       ->setTranslatable(TRUE)
       ->setRevisionable(FALSE)

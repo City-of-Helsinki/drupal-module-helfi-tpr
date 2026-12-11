@@ -115,17 +115,6 @@ parameters:
 			path: modules/helfi_address_search/src/Plugin/Field/FieldFormatter/KiloFormatter.php
 
 		-
-			message: '''
-				#^Call to deprecated function filter_default_format\(\)\:
-				in drupal\:11\.4\.0 and is removed from drupal\:13\.0\.0\. Use the
-				  \\Drupal\\filter\\FilterFormatRepositoryInterface service with the
-				  \:\:getDefaultFormat\(\) method instead\.$#
-			'''
-			identifier: function.deprecated
-			count: 4
-			path: modules/helfi_address_search/src/Plugin/views/area/AddressSearchInfo.php
-
-		-
 			message: '#^Method Drupal\\helfi_address_search\\Plugin\\views\\area\\AddressSearchInfo\:\:buildOptionsForm\(\) has parameter \$form with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1

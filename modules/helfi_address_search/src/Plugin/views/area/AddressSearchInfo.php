@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\helfi_address_search\Plugin\views\area;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\filter\FilterFormatRepositoryInterface;
 use Drupal\views\Plugin\views\area\AreaPluginBase;
 
 /**
@@ -15,6 +16,27 @@ use Drupal\views\Plugin\views\area\AreaPluginBase;
  * @ViewsArea("address_search_info")
  */
 class AddressSearchInfo extends AreaPluginBase {
+
+  /**
+   * Constructs a new instance.
+   *
+   * @param array<string, mixed> $configuration
+   *   The plugin configuration.
+   * @param string $plugin_id
+   *   The plugin ID.
+   * @param mixed $plugin_definition
+   *   The plugin definition.
+   * @param \Drupal\filter\FilterFormatRepositoryInterface $filterFormatRepository
+   *   The filter format repository.
+   */
+  public function __construct(
+    array $configuration,
+    $plugin_id,
+    $plugin_definition,
+    protected readonly FilterFormatRepositoryInterface $filterFormatRepository,
+  ) {
+    parent::__construct($configuration, $plugin_id, $plugin_definition);
+  }
 
   /**
    * Get address search success status from the view.
@@ -62,7 +84,7 @@ class AddressSearchInfo extends AreaPluginBase {
       '#type' => 'text_format',
       '#default_value' => $this->options['succeed']['value'],
       '#rows' => 6,
-      '#format' => $this->options['succeed']['format'] ?? filter_default_format(),
+      '#format' => $this->options['succeed']['format'] ?? $this->filterFormatRepository->getDefaultFormat()->id(),
       '#editor' => FALSE,
     ];
 
@@ -71,7 +93,7 @@ class AddressSearchInfo extends AreaPluginBase {
       '#type' => 'text_format',
       '#default_value' => $this->options['failed']['value'],
       '#rows' => 6,
-      '#format' => $this->options['failed']['format'] ?? filter_default_format(),
+      '#format' => $this->options['failed']['format'] ?? $this->filterFormatRepository->getDefaultFormat()->id(),
       '#editor' => FALSE,
     ];
   }
@@ -88,14 +110,14 @@ class AddressSearchInfo extends AreaPluginBase {
     if ($this->getSearchStatus() === TRUE) {
       $classes[] = 'content-list-with-count__address-found';
       $text = $this->options['succeed']['value'];
-      $format = $this->options['succeed']['format'] ?? filter_default_format();
+      $format = $this->options['succeed']['format'] ?? $this->filterFormatRepository->getDefaultFormat()->id();
     }
     else {
       $classes[] = 'content-list-with-count__address-not-found';
       $classes[] = 'hds-notification';
       $classes[] = 'hds-notification--alert';
       $text = $this->options['failed']['value'];
-      $format = $this->options['failed']['format'] ?? filter_default_format();
+      $format = $this->options['failed']['format'] ?? $this->filterFormatRepository->getDefaultFormat()->id();
     }
 
     return [

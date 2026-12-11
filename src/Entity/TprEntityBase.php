@@ -127,9 +127,9 @@ abstract class TprEntityBase extends RemoteEntityBase implements RevisionableInt
    * @return \Drupal\Core\Session\AccountInterface|null
    *   The account.
    *
-   * @codingStandardsIgnoreStart
+   * @phpcs:disable Drupal.Commenting.Deprecated
    * @deprecated Use ::getOwner() instead.
-   * @codingStandardsIgnoreEnd
+   * @phpcs:enable
    */
   public function getAuthor() : ? AccountInterface {
     return $this->getOwner();

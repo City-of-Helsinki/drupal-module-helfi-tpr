@@ -421,3 +421,13 @@ function helfi_tpr_update_8050() : void {
     }
   }
 }
+
+/**
+ * Install the text_with_summary module.
+ *
+ * Drupal 11.5 moved the text_with_summary field type, used by the TPR entity
+ * description fields, to its own module.
+ */
+function helfi_tpr_update_8051() : void {
+  \Drupal::service('module_installer')->install(['text_with_summary']);
+}

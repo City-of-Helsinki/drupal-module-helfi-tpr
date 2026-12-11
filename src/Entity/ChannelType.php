@@ -65,7 +65,7 @@ final class ChannelType {
    *   The type label.
    */
   public function getTypeLabel() : TranslatableMarkup {
-    return match($this->id) {
+    return match ($this->id) {
       self::MAIL => new TranslatableMarkup('Send us mail', [], ['context' => 'Service channel type verb']),
       self::EMAIL => new TranslatableMarkup('Send us an email', [], ['context' => 'Service channel type verb']),
       self::TELEFAX => new TranslatableMarkup('Send us a telefax', [], ['context' => 'Service channel type verb']),

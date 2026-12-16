@@ -12,6 +12,7 @@
         "drupal/twig_tweak": "^3.0"
     },
     "conflict": {
+        "drupal/core": "<11.5",
         "drupal/helfi_api_base": "<2.10.2",
         "drupal/token": "<1.18"
     },

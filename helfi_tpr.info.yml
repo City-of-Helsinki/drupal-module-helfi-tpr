@@ -1,10 +1,11 @@
 name: HELfi TPR integration
 type: module
 package: Custom
-core_version_requirement: ^10 || ^11
+core_version_requirement: ^11.5
 dependencies:
   - helfi_api_base:helfi_api_base
   - drupal:text
+  - drupal:text_with_summary
   - address:address
   - drupal:link
   - drupal:image

@@ -21,6 +21,7 @@ abstract class MigrationTestBase extends ApiMigrationTestBase {
     'link',
     'address',
     'text',
+    'text_with_summary',
     'helfi_tpr',
     'media',
     'telephone',
